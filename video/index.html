@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Paraíso — Video Promocional</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" integrity="sha384-uTdGEjY7sGhkF/I6sYKGTgpH3S/aFwZ7NSQnYN+qN6ZQhmn6EpySfJk0/LFxi2Q" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { width: 1920px; height: 1080px; overflow: hidden; background: #0a1a1a; font-family: 'DM Serif Display', serif; }
+
+    .scene {
+      position: absolute;
+      top: 0; left: 0;
+      width: 1920px; height: 1080px;
+      overflow: hidden;
+    }
+    #scene1 { z-index: 1; background: #0a1a1a; }
+    #scene2 { z-index: 2; opacity: 0; background: #0a1a1a; }
+    #scene3 { z-index: 3; opacity: 0; background: #0a1a1a; }
+    #scene4 { z-index: 4; opacity: 0; background: #0a1a1a; }
+
+    /* ---------- Scene 1: Hero ---------- */
+    .s1-bg {
+      position: absolute; inset: 0;
+      background: url('https://picsum.photos/seed/hotel-hero/1920/1080') center 30%/cover no-repeat;
+    }
+    .s1-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10,26,26,0.3) 0%, rgba(10,26,26,0.6) 40%, rgba(10,26,26,0.85) 100%);
+    }
+    .s1-glow-wrap {
+      position: absolute;
+      top: 35%; left: 50%;
+      width: 800px; height: 400px;
+    }
+    .s1-glow {
+      width: 100%; height: 100%;
+      background: radial-gradient(ellipse, rgba(212,168,83,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .s1-palm {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 1920px; height: 400px;
+      background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 400"%3E%3Cpath d="M0,400 L0,300 Q100,250 200,280 Q350,200 450,260 Q600,150 750,220 Q900,100 1050,180 Q1200,80 1350,150 Q1500,60 1650,120 Q1800,50 1920,100 L1920,400 Z" fill="%230a1a1a" opacity="0.8"/%3E%3C/svg%3E') bottom/cover no-repeat;
+    }
+    .s1-palm-2 {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 1920px; height: 350px;
+      background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 350"%3E%3Cpath d="M0,350 L0,290 Q120,220 280,260 Q420,170 580,230 Q750,130 920,200 Q1080,100 1250,170 Q1400,90 1580,140 Q1720,60 1920,120 L1920,350 Z" fill="%231a3a34" opacity="0.5"/%3E%3C/svg%3E') bottom/cover no-repeat;
+    }
+    .s1-title {
+      position: absolute;
+      top: 50%; left: 50%;
+      text-align: center;
+      color: #fff;
+    }
+    .s1-title-line {
+      display: block;
+      font-size: 90px;
+      font-weight: 400;
+      letter-spacing: 8px;
+      text-shadow: 0 0 40px rgba(212,168,83,0.3);
+      line-height: 1.1;
+    }
+    .s1-title-line span {
+      color: #d4a853;
+    }
+    .s1-subtitle {
+      display: block;
+      font-family: 'Figtree', sans-serif;
+      font-size: 18px;
+      font-weight: 300;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-top: 24px;
+    }
+    .s1-deco-line {
+      position: absolute;
+      top: 44%; left: 50%;
+      width: 120px; height: 1px;
+      background: #d4a853;
+      opacity: 0.4;
+      transform-origin: center;
+    }
+    .s1-deco-line-2 {
+      position: absolute;
+      top: 57%; left: 50%;
+      width: 120px; height: 1px;
+      background: #d4a853;
+      opacity: 0.4;
+      transform-origin: center;
+    }
+
+    /* ---------- Scene 2: Montage ---------- */
+    .s2-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      width: 1920px; height: 1080px;
+    }
+    .s2-item {
+      position: relative;
+      overflow: hidden;
+    }
+    .s2-item img {
+      position: absolute;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .s2-item-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(10,26,26,0.15), rgba(10,26,26,0.4));
+    }
+    .s2-corner-tl, .s2-corner-br, .s2-corner-tr, .s2-corner-bl {
+      position: absolute;
+      width: 30px; height: 30px;
+      border-color: rgba(212,168,83,0.25);
+      border-style: solid;
+    }
+    .s2-corner-tl { top: 16px; left: 16px; border-width: 1px 0 0 1px; }
+    .s2-corner-br { bottom: 16px; right: 16px; border-width: 0 1px 1px 0; }
+    .s2-corner-tr { top: 16px; right: 16px; border-width: 1px 1px 0 0; }
+    .s2-corner-bl { bottom: 16px; left: 16px; border-width: 0 0 1px 1px; }
+    .s2-label {
+      position: absolute;
+      bottom: 24px; left: 24px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+
+    /* ---------- Scene 3: Beach & Aerial ---------- */
+    .s3-beach {
+      position: absolute; inset: 0;
+      background: url('https://picsum.photos/seed/beach-sunset/1920/1080') center 40%/cover no-repeat;
+    }
+    .s3-beach-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10,26,26,0.1) 0%, rgba(10,26,26,0.5) 60%, rgba(10,26,26,0.8) 100%);
+    }
+    .s3-aerial {
+      position: absolute; inset: 0;
+      background: url('https://picsum.photos/seed/aerial-resort/1920/1080') center/cover no-repeat;
+      opacity: 0;
+    }
+    .s3-aerial-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10,26,26,0.2), rgba(10,26,26,0.6));
+      opacity: 0;
+    }
+    .s3-sun-wrap {
+      position: absolute;
+      top: 20%; left: 65%;
+      width: 300px; height: 300px;
+    }
+    .s3-sun {
+      width: 100%; height: 100%;
+      background: radial-gradient(circle, rgba(212,168,83,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .s3-text {
+      position: absolute;
+      bottom: 100px; left: 50%;
+      text-align: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 32px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 4px;
+      font-style: italic;
+    }
+
+    /* ---------- Scene 4: End Card ---------- */
+    .s4-bg-glow-wrap {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 1200px; height: 800px;
+    }
+    .s4-bg-glow {
+      width: 100%; height: 100%;
+      background: radial-gradient(ellipse, rgba(212,168,83,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .s4-content {
+      position: absolute;
+      top: 50%; left: 50%;
+      text-align: center;
+      width: 80%;
+    }
+    .s4-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 72px;
+      font-weight: 400;
+      color: #fff;
+      letter-spacing: 2px;
+      line-height: 1.2;
+      text-shadow: 0 0 60px rgba(212,168,83,0.2);
+    }
+    .s4-title span {
+      color: #d4a853;
+    }
+    .s4-divider {
+      width: 80px; height: 1px;
+      background: #d4a853;
+      margin: 32px auto;
+      opacity: 0.5;
+      transform-origin: center;
+    }
+    .s4-url {
+      font-family: 'Figtree', sans-serif;
+      font-size: 20px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 4px;
+    }
+    .s4-deco-top {
+      position: absolute;
+      top: 30%; left: 50%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0.3;
+    }
+    .s4-deco-top span {
+      display: block;
+      height: 1px;
+      background: #d4a853;
+    }
+    .s4-deco-top span:first-child { width: 40px; }
+    .s4-deco-top span:last-child { width: 40px; }
+    .s4-deco-top i {
+      color: #d4a853;
+      font-size: 14px;
+      font-style: normal;
+    }
+
+    /* ---------- Ambient grain ---------- */
+    .grain {
+      position: fixed; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 300px 300px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-start="0" data-duration="10">
+
+    <!-- ==================== SCENE 1 ==================== -->
+    <div id="scene1" class="scene">
+      <div class="s1-bg" id="s1-bg"></div>
+      <div class="s1-overlay" id="s1-overlay"></div>
+      <div class="s1-glow-wrap" id="s1-glow-wrap"><div class="s1-glow" id="s1-glow"></div></div>
+      <div class="s1-palm" id="s1-palm"></div>
+      <div class="s1-palm-2" id="s1-palm-2"></div>
+      <div class="s1-deco-line" id="s1-deco-line"></div>
+      <div class="s1-deco-line-2" id="s1-deco-line-2"></div>
+      <div class="s1-title" id="s1-title">
+        <span class="s1-title-line" id="s1-title-line">Hotel <span>Paraíso</span></span>
+        <span class="s1-subtitle" id="s1-subtitle">Lujo Tropical Boutique</span>
+      </div>
+    </div>
+
+    <!-- ==================== SCENE 2 ==================== -->
+    <div id="scene2" class="scene">
+      <div class="s2-grid">
+        <div class="s2-item" id="s2-item-1">
+          <img src="https://picsum.photos/seed/room-luxury/960/540" alt="">
+          <div class="s2-item-overlay"></div>
+          <div class="s2-corner-tl"></div><div class="s2-corner-br"></div>
+          <span class="s2-label">Suite Oceánica</span>
+        </div>
+        <div class="s2-item" id="s2-item-2">
+          <img src="https://picsum.photos/seed/pool-infinity/960/540" alt="">
+          <div class="s2-item-overlay"></div>
+          <div class="s2-corner-tr"></div><div class="s2-corner-bl"></div>
+          <span class="s2-label">Piscina Infinity</span>
+        </div>
+        <div class="s2-item" id="s2-item-3">
+          <img src="https://picsum.photos/seed/spa-massage/960/540" alt="">
+          <div class="s2-item-overlay"></div>
+          <div class="s2-corner-tl"></div><div class="s2-corner-br"></div>
+          <span class="s2-label">Spa &amp; Bienestar</span>
+        </div>
+        <div class="s2-item" id="s2-item-4">
+          <img src="https://picsum.photos/seed/restaurant-gourmet/960/540" alt="">
+          <div class="s2-item-overlay"></div>
+          <div class="s2-corner-tr"></div><div class="s2-corner-bl"></div>
+          <span class="s2-label">Restaurante</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCENE 3 ==================== -->
+    <div id="scene3" class="scene">
+      <div class="s3-beach" id="s3-beach-bg"></div>
+      <div class="s3-beach-overlay" id="s3-beach-overlay"></div>
+      <div class="s3-sun-wrap" id="s3-sun-wrap"><div class="s3-sun" id="s3-sun"></div></div>
+      <div class="s3-aerial" id="s3-aerial-bg"></div>
+      <div class="s3-aerial-overlay" id="s3-aerial-overlay"></div>
+      <p class="s3-text" id="s3-text">donde el paraíso te espera</p>
+    </div>
+
+    <!-- ==================== SCENE 4 ==================== -->
+    <div id="scene4" class="scene">
+      <div class="s4-bg-glow-wrap" id="s4-glow-wrap"><div class="s4-bg-glow" id="s4-bg-glow"></div></div>
+      <div class="s4-deco-top" id="s4-deco-top">
+        <span></span><i>&#10022;</i><span></span>
+      </div>
+      <div class="s4-content" id="s4-content">
+        <div class="s4-title" id="s4-title">Descubre tu<br><span>paraíso personal</span></div>
+        <div class="s4-divider" id="s4-divider"></div>
+        <div class="s4-url" id="s4-url">hotelparaiso.com</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+    var T = 0;
+
+    /* ============================================================
+       SCENE 1: HERO DAWN — 0s to 3.0s
+       ============================================================ */
+
+    // Ken Burns slow zoom on background (parent wrapper, no transform conflict)
+    tl.fromTo("#s1-bg", { scale: 1.0 }, { scale: 1.08, duration: 3.0, ease: "none" }, 0);
+
+    // Gold glow ambient breathe — animates on child, wrapper has no GSAP
+    tl.to("#s1-glow", { scale: 1.06, opacity: 0.8, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.5);
+
+    // Palm silhouettes slide up
+    tl.fromTo("#s1-palm", { y: 60 }, { y: 0, duration: 1.2, ease: "power2.out" }, 0.4);
+    tl.fromTo("#s1-palm-2", { y: 40 }, { y: 0, duration: 1.0, ease: "power2.out" }, 0.5);
+
+    // Decorative gold lines — expand from center (no CSS transform, using xPercent via GSAP)
+    tl.set("#s1-deco-line", { xPercent: -50 });
+    tl.set("#s1-deco-line-2", { xPercent: -50 });
+    tl.fromTo("#s1-deco-line", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out" }, 0.6);
+    tl.fromTo("#s1-deco-line-2", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out" }, 0.7);
+
+    // Title
+    tl.set("#s1-title", { xPercent: -50, yPercent: -50 });
+    tl.fromTo("#s1-title-line", { y: 30, opacity: 0, letterSpacing: "20px" }, { y: 0, opacity: 1, letterSpacing: "8px", duration: 1.2, ease: "power3.out" }, 0.8);
+    tl.fromTo("#s1-subtitle", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power2.out" }, 1.5);
+
+    /* ============================================================
+       TRANSITION 1→2: Calm blur dissolve (luxury) at 2.8s
+       ============================================================ */
+    T = 2.8;
+    tl.to("#scene1", { filter: "blur(25px)", scale: 1.05, duration: 0.6, ease: "power1.in" }, T);
+    tl.to("#scene1", { opacity: 0, duration: 0.4, ease: "power1.in" }, T + 0.4);
+    tl.set("#scene1", { visibility: "hidden" }, T + 0.8);
+    tl.fromTo("#scene2",
+      { filter: "blur(25px)", scale: 0.95, opacity: 0 },
+      { filter: "blur(25px)", scale: 0.95, opacity: 1, duration: 0.3, ease: "power1.inOut" }, T + 0.5);
+    tl.to("#scene2", { filter: "blur(0px)", scale: 1.0, duration: 0.6, ease: "power1.out" }, T + 0.8);
+
+    /* ============================================================
+       SCENE 2: MONTAGE — split grid of 4 images
+       ============================================================ */
+    var s2 = T + 0.9;
+
+    // Images cascade in
+    tl.fromTo("#s2-item-1", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, s2);
+    tl.fromTo("#s2-item-2", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, s2 + 0.05);
+    tl.fromTo("#s2-item-3", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, s2 + 0.1);
+    tl.fromTo("#s2-item-4", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, s2 + 0.15);
+
+    // Corner brackets
+    tl.fromTo(".s2-corner-tl, .s2-corner-br, .s2-corner-tr, .s2-corner-bl", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, s2 + 0.3);
+
+    // Labels
+    tl.fromTo(".s2-label", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, s2 + 0.5);
+
+    // Ken Burns on each image (child element, no transform conflict)
+    tl.fromTo("#s2-item-1 img", { scale: 1.05 }, { scale: 1.0, duration: 3.0, ease: "none" }, s2);
+    tl.fromTo("#s2-item-2 img", { scale: 1.05 }, { scale: 1.0, duration: 3.0, ease: "none" }, s2 + 0.05);
+    tl.fromTo("#s2-item-3 img", { scale: 1.05 }, { scale: 1.0, duration: 3.0, ease: "none" }, s2 + 0.1);
+    tl.fromTo("#s2-item-4 img", { scale: 1.05 }, { scale: 1.0, duration: 3.0, ease: "none" }, s2 + 0.15);
+
+    /* ============================================================
+       TRANSITION 2→3: Calm blur dissolve at 5.8s
+       ============================================================ */
+    T = 5.8;
+    tl.to("#scene2", { filter: "blur(25px)", scale: 1.05, duration: 0.6, ease: "power1.in" }, T);
+    tl.to("#scene2", { opacity: 0, duration: 0.4, ease: "power1.in" }, T + 0.4);
+    tl.set("#scene2", { visibility: "hidden" }, T + 0.8);
+    tl.fromTo("#scene3",
+      { filter: "blur(25px)", scale: 0.95, opacity: 0 },
+      { filter: "blur(25px)", scale: 0.95, opacity: 1, duration: 0.3, ease: "power1.inOut" }, T + 0.5);
+    tl.to("#scene3", { filter: "blur(0px)", scale: 1.0, duration: 0.6, ease: "power1.out" }, T + 0.8);
+
+    /* ============================================================
+       SCENE 3: BEACH + AERIAL
+       ============================================================ */
+    var s3 = T + 0.9;
+
+    // Gold sun ambient
+    tl.set("#s3-sun-wrap", { xPercent: -50, yPercent: -50 });
+    tl.to("#s3-sun", { scale: 1.08, opacity: 0.6, duration: 2.0, ease: "sine.inOut", yoyo: true, repeat: 1 }, s3 + 0.5);
+
+    // Beach — Ken Burns
+    tl.fromTo("#s3-beach-bg", { scale: 1.0 }, { scale: 1.06, duration: 3.0, ease: "none" }, s3);
+
+    // Overlay fade in
+    tl.fromTo("#s3-beach-overlay", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "power2.out" }, s3);
+
+    // Text fades in
+    tl.set("#s3-text", { xPercent: -50 });
+    tl.fromTo("#s3-text", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power2.out" }, s3 + 0.5);
+
+    // Transition to aerial at ~7.5s
+    var aerial = s3 + 1.5;
+    tl.fromTo("#s3-aerial-bg", { scale: 1.1, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.9, ease: "power2.out" }, aerial);
+    tl.fromTo("#s3-aerial-overlay", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, aerial);
+    tl.fromTo("#s3-aerial-bg", { scale: 1.0 }, { scale: 1.04, duration: 1.5, ease: "none" }, aerial + 0.9);
+    tl.to("#s3-text", { opacity: 0, duration: 0.25, ease: "power2.in" }, aerial - 0.05);
+
+    /* ============================================================
+       TRANSITION 3→4: Slow dissolve to black at 8.7s
+       ============================================================ */
+    T = 8.7;
+    tl.to("#scene3", { opacity: 0, duration: 0.5, ease: "power2.in" }, T);
+    tl.set("#scene3", { visibility: "hidden" }, T + 0.5);
+
+    /* ============================================================
+       SCENE 4: END CARD — 8.9s to 10.0s
+       ============================================================ */
+    var s4 = T + 0.25;
+
+    // Gold glow ambient
+    tl.set("#s4-glow-wrap", { xPercent: -50, yPercent: -50 });
+    tl.fromTo("#s4-bg-glow", { scale: 0.9, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.7, ease: "power2.out" }, s4);
+    tl.to("#s4-bg-glow", { scale: 1.05, opacity: 0.8, duration: 2.0, ease: "sine.inOut", yoyo: true, repeat: 1 }, s4 + 0.5);
+
+    // Decorative top
+    tl.set("#s4-deco-top", { xPercent: -50 });
+    tl.fromTo("#s4-deco-top", { opacity: 0 }, { opacity: 0.3, duration: 0.5, ease: "power2.out" }, s4 + 0.1);
+
+    // Title
+    tl.set("#s4-content", { xPercent: -50, yPercent: -50 });
+    tl.fromTo("#s4-title", { y: 25, opacity: 0, letterSpacing: "12px" }, { y: 0, opacity: 1, letterSpacing: "2px", duration: 0.9, ease: "power3.out" }, s4 + 0.2);
+
+    // Divider
+    tl.fromTo("#s4-divider", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, s4 + 0.7);
+
+    // URL
+    tl.fromTo("#s4-url", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, s4 + 0.9);
+
+    // Final fade out
+    tl.to("#scene4", { opacity: 0, duration: 0.3, ease: "power2.in" }, 9.7);
+
+    window.__timelines["main"] = tl;
+  </script>
+</body>
+</html>
